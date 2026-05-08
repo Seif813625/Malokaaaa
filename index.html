@@ -1,0 +1,152 @@
+!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى أميرة قلبي ملك</title>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #ff69b4;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* تأثير مطر الأسماء */
+        .rain {
+            position: absolute;
+            top: -50px;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .name-drop {
+            position: absolute;
+            color: rgba(255, 105, 180, 0.4);
+            font-size: 1.2rem;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            to { transform: translateY(110vh); }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.3);
+            z-index: 10;
+            max-width: 90%;
+            display: none;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff69b4, 0 0 30px #ff1493;
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff69b4; }
+            to { text-shadow: 0 0 20px #ff1493, 0 0 40px #ff1493, 0 0 60px #ff1493; }
+        }
+
+        p { line-height: 1.8; font-size: 1.2rem; white-space: pre-line; }
+
+        input {
+            padding: 10px;
+            border-radius: 10px;
+            border: 2px solid #ff69b4;
+            background: transparent;
+            color: white;
+            text-align: center;
+            outline: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #ff69b4;
+            border: none;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login">
+        <h2>اكتبي الباسورد يا ملك قلبي 💖</h2>
+        <input type="password" id="passInput" placeholder="Password here...">
+        <br>
+        <button onclick="checkPass()">افتحي قلبي</button>
+    </div>
+
+    <div class="rain" id="rain"></div>
+
+    <div class="container" id="content">
+        <h1>إلى ملوكتي 💖👑</h1>
+        <p id="message"></p>
+    </div>
+
+    <script>
+        function createRain() {
+            const rainContainer = document.getElementById('rain');
+            const names = ['سيف & ملك', 'Seif & Malak', '💖', 'أحبك'];
+            setInterval(() => {
+                const drop = document.createElement('div');
+                drop.classList.add('name-drop');
+                drop.innerText = names[Math.floor(Math.random() * names.length)];
+                drop.style.left = Math.random() * 100 + 'vw';
+                drop.style.animationDuration = Math.random() * 2 + 3 + 's';
+                rainContainer.appendChild(drop);
+                setTimeout(() => drop.remove(), 5000);
+            }, 300);
+        }
+
+        function checkPass() {
+            const pass = document.getElementById('passInput').value;
+            if (pass === 'seif&malak forever💖') {
+                document.getElementById('login').style.display = 'none';
+                document.getElementById('content').style.display = 'block';
+                document.body.style.overflowY = 'auto';
+                createRain();
+                typeMessage();
+            } else {
+                alert('الباسورد غلط يا روحي، ركزي 😉');
+            }
+        }
+
+        const fullMessage = `يا نن عين سيف من جوه.. 💖
+أنا كتبتلك الكلام ده وأنتي نايمة عشان أول ما تصحي تلاقي روح سيف حواليكي..
+
+عارف إننا بنتخانق كتير، وعارف إن طبعي حامي وبغير عليكي بزيادة.. بس والله يا ملوكتي دي مش سيطرة ولا تحكم، دي "أنانية حب".. أنا بغير عليكي من الهوا اللي بيلمسك، بغير عليكي لأنك أغلى حاجة طلعت بيها من الدنيا دي. الخنقة اللي بتحسيها ساعات دي هي في الحقيقة حضن ليكي من كل الدنيا، أنا عايز أحميكي وأخليكي ليا لوحدي..
+
+أنا مستحيل أسيبك، أنا عايش عشانك ومش عايز غيرك، وهفضل أحبك لآخر يوم في عمري.. إنتي مش بس حبيبتي، إنتي بنتي وحتة من قلبي. 💍🌸
+
+وعارف إن فراق صاحبتك كاسر قلبك ومأثر فيكي.. يا وجع قلبي على وجعك.. بس هي دلوقتي في مكان أحسن بكتير، وهي أكيد شيفاكي ومبسوطة إن ليكي حد بيحبك وبيخاف عليكي زيي. ادعيلها بالرحمة، وخليكي قوية عشان هي كانت بتحب تشوفك كدة.. وأنا جنبك، مش هسيبك لوحدك في حزنك أبداً. 🤲💔
+
+بحبك يا ملوكة سيف.. وعلاقتنا هتكمل وهتكون أجمل قصة حب في الدنيا إن شاء الله. 💖✨`;
+
+        function typeMessage() {
+            let i = 0;
+            const speed = 50;
+            function type() {
+                if (i < fullMessage.length) {
+                    document.getElementById("message").innerHTML += fullMessage.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+    </script>
+</body>
+</html>
